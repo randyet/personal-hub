@@ -1,0 +1,46 @@
+name: 24h Job Board Watcher
+
+on:
+  schedule:
+    # Runs daily at 15:00 UTC (7:00 AM PST / 8:00 AM PDT)
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Greenhouse boards for last 24h matches
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          REPORT_PATH: job_report.md
+        run: python scripts/watch_jobs.py
+
+      - name: Open GitHub Issue if new matches found
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            if (!fs.existsSync("job_report.md")) {
+              console.log("No matching jobs in the last 24h.");
+              return;
+            }
+            const body = fs.readFileSync("job_report.md", "utf8");
+            const today = new Date().toISOString().slice(0, 10);
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `New SoCal Job Matches (${today})`,
+              body
+            });

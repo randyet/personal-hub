@@ -1,16 +1,20 @@
 const STORAGE_KEY = "personal_hub_v1";
 const AI_KEY_STORAGE = "personal_hub_ai_key";
 
-const DEFAULT_PROFILE = `Location: Los Angeles / South Bay, CA (commutable to LA County, South Bay, Long Beach, Cerritos, Torrance, El Segundo, Irvine/OC).
-Education: M.S. in Chemical Engineering (UC Irvine, 2018); B.S. in Chemical Engineering (CSU Long Beach, 2016); NNME Semiconductor Workforce Program (In Progress, Expected 2027); Certificate in Robotics Specialist at El Camino College (In Progress, Expected 2027).
+const DEFAULT_PROFILE = `Location: Los Angeles / South Bay, CA (commutable to LA County, South Bay, Long Beach, Cerritos, Torrance, El Segundo, Hawthorne, Pasadena, Irvine/OC).
+Education:
+- National Network for Microelectronics Education (NNME) | University of Southern California (USC) | Dec 2026: Hands-on cleanroom wafer fabrication, photolithography, thin-film deposition, etching, optical metrology.
+- Certificate of Achievement - Robotics Specialist | El Camino College | 2026 - Present: Introduction to Robotics, C++.
+- M.S. Chemical Engineering | UC Irvine | Aug 2018.
+- B.S. Chemical Engineering | CSU Long Beach | June 2016.
 Work Experience:
-- Nanomaterials Technician, California Nanotechnologies (Cerritos, CA, Mar 2024 - May 2024): ball milling/cryomilling metallic powders, cryogenic liquid handling, strict SOPs, production logs, contamination control.
-- Graduate Researcher (Corrosion & Coating Analysis), UC Irvine (2016 - 2018): thermal barrier coatings, hot corrosion analysis, ThermoCalc/CALPHAD, alloy optimization.
-- Semiconductor Fabrication Intern, Northrop Grumman (Manhattan Beach, CA, Summer 2015): III-V compound semiconductor fab in cleanroom, precision mass measurements, deposition rate analysis.
-- Fuel Cell Researcher, Caltech Materials Science Center (2014 - 2016): UNIX/Linux simulations, DFT calculations, Pt-based alloy catalysts.
-- Self-Employed E-Commerce Operations, Aleatory (2019 - 2022): end-to-end operations, international supplier sourcing, vendor negotiation, logistics, PO/cost tracking.
-Skills: Cleanroom ops, semiconductor wafer/fab, material synthesis & characterization, cryogenics, glovebox, ball milling, mass spectroscopy, 3D printing, SPC, DOE, SOPs, MATLAB, Python, C++, LabVIEW, UNIX/Linux, ThermoCalc, Excel, procurement/RFQ/PO.
-Preferences: Analytical, technical, hands-on engineering, R&D, process/materials/semiconductor technician or engineer, or technical operations/procurement. Avoid heavy client-facing sales.`;
+- Nanomaterials Technician, California Nanotechnologies (Cerritos, CA, Mar 2024 - May 2024): ball milling/cryomilling nanoscale metallic powders, cryogenic liquid handling, strict SOPs, production logs, contamination control.
+- Graduate Researcher (Corrosion & Coating Analysis), UC Irvine (2016 - 2018): thermal barrier coatings (TBC), substrate bond layers, hot corrosion degradation, ThermoCalc/CALPHAD phase diagrams, alloy optimization.
+- Semiconductor Fabrication Intern, Northrop Grumman (Manhattan Beach, CA, Summer 2015): III-V compound semiconductor fab in cleanroom, precision mass measurements, deposition rate analysis, predictive source material consumption models.
+- Fuel Cell Researcher, Caltech Materials Science Center (Pasadena, CA, 2014 - 2016): UNIX/Linux command-line simulations, DFT calculations, Pt-based alloy catalysts.
+- Self-Employed E-Commerce Venture, Aleatory (Los Angeles, CA, 2019 - 2022): end-to-end operations, international sourcing, vendor negotiation, logistics, PO/cost tracking.
+Technical Skills: Cleanroom operations, photolithography, thin-film deposition, etching, optical metrology, surface preparation, cryogenic handling, glovebox, ball milling, mass spectrometry, 3D printing, SPC, DOE, equipment troubleshooting, SOPs, MATLAB, Python, C++, LabVIEW, UNIX/Linux, ThermoCalc, Excel.
+Preferences: Analytical, technical, hands-on engineering, R&D, semiconductor/nanofab, process/materials/coatings technician or engineer, robotics/test, or technical operations. Avoid heavy client-facing sales.`;
 
 const defaultData = {
   noteTitle: "Welcome Note",
