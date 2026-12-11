@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Hub — Notes, Tasks & Mini Apps</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◆</span>
+      <div>
+        <h1>Personal Hub</h1>
+        <p class="subtitle">Local-first notes, tasks, bookmarks &amp; tools</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="export-btn" class="btn btn-secondary" title="Download all your data as JSON">Export Backup</button>
+      <label class="btn btn-secondary file-label" title="Restore data from a JSON backup">
+        Import Backup
+        <input id="import-input" type="file" accept=".json" hidden />
+      </label>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Quick Notes / Documents -->
+    <section class="card card-wide">
+      <div class="card-header">
+        <h2>Quick Notes &amp; Docs</h2>
+        <div class="row-actions">
+          <span id="note-status" class="status-text">Saved locally</span>
+          <button id="download-note-btn" class="btn btn-small">Download .md</button>
+        </div>
+      </div>
+      <input id="note-title" class="input" type="text" placeholder="Document title..." />
+      <textarea id="note-body" class="textarea" placeholder="Write notes, ideas, prompts, or markdown here... Everything auto-saves in your browser."></textarea>
+    </section>
+
+    <!-- Tasks -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Tasks</h2>
+        <button id="clear-done-btn" class="btn btn-small btn-ghost">Clear done</button>
+      </div>
+      <form id="task-form" class="inline-form">
+        <input id="task-input" class="input" type="text" placeholder="Add a task..." required />
+        <button class="btn" type="submit">Add</button>
+      </form>
+      <ul id="task-list" class="list"></ul>
+    </section>
+
+    <!-- Focus Timer -->
+    <section class="card">
+      <div class="card-header">
+        <h2>Focus Timer</h2>
+        <div class="row-actions">
+          <button class="btn btn-small btn-ghost mode-btn active" data-minutes="25">25m</button>
+          <button class="btn btn-small btn-ghost mode-btn" data-minutes="5">5m</button>
+        </div>
+      </div>
+      <div class="timer-display" id="timer-display">25:00</div>
+      <div class="timer-controls">
+        <button id="timer-start" class="btn">Start</button>
+        <button id="timer-reset" class="btn btn-secondary">Reset</button>
+      </div>
+    </section>
+
+    <!-- Bookmarks & Mini Apps -->
+    <section class="card card-wide">
+      <div class="card-header">
+        <h2>Saved Links &amp; Mini Apps</h2>
+      </div>
+      <form id="link-form" class="inline-form link-form">
+        <input id="link-name" class="input" type="text" placeholder="Name (e.g. AI Studio)" required />
+        <input id="link-url" class="input" type="url" placeholder="https://..." required />
+        <button class="btn" type="submit">Save Link</button>
+      </form>
+      <div id="link-grid" class="link-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Stored privately in your browser's <code>localStorage</code> — no backend or account required.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
