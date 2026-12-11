@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Personal Hub — Notes, Tasks & Mini Apps</title>
+  <title>Personal Hub — Notes, Tasks &amp; AI Job Tracker</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,9 +12,15 @@
       <span class="logo">◆</span>
       <div>
         <h1>Personal Hub</h1>
-        <p class="subtitle">Local-first notes, tasks, bookmarks &amp; tools</p>
+        <p class="subtitle">Local-first notes, tasks, tools &amp; AI job tracker</p>
       </div>
     </div>
+
+    <nav class="nav-tabs" aria-label="Views">
+      <button class="tab-btn active" data-tab="hub">Personal Hub</button>
+      <button class="tab-btn" data-tab="jobs">Job Tracker</button>
+    </nav>
+
     <div class="topbar-actions">
       <button id="export-btn" class="btn btn-secondary" title="Download all your data as JSON">Export Backup</button>
       <label class="btn btn-secondary file-label" title="Restore data from a JSON backup">
@@ -24,8 +30,8 @@
     </div>
   </header>
 
-  <main class="grid">
-    <!-- Quick Notes / Documents -->
+  <!-- TAB 1: PERSONAL HUB -->
+  <main id="tab-hub" class="grid tab-panel active">
     <section class="card card-wide">
       <div class="card-header">
         <h2>Quick Notes &amp; Docs</h2>
@@ -38,7 +44,6 @@
       <textarea id="note-body" class="textarea" placeholder="Write notes, ideas, prompts, or markdown here... Everything auto-saves in your browser."></textarea>
     </section>
 
-    <!-- Tasks -->
     <section class="card">
       <div class="card-header">
         <h2>Tasks</h2>
@@ -51,7 +56,6 @@
       <ul id="task-list" class="list"></ul>
     </section>
 
-    <!-- Focus Timer -->
     <section class="card">
       <div class="card-header">
         <h2>Focus Timer</h2>
@@ -67,7 +71,6 @@
       </div>
     </section>
 
-    <!-- Bookmarks & Mini Apps -->
     <section class="card card-wide">
       <div class="card-header">
         <h2>Saved Links &amp; Mini Apps</h2>
@@ -81,8 +84,93 @@
     </section>
   </main>
 
+  <!-- TAB 2: AI JOB TRACKER -->
+  <main id="tab-jobs" class="grid tab-panel">
+    <section class="card card-wide">
+      <div class="card-header">
+        <h2>AI Job Analyzer</h2>
+        <div class="row-actions">
+          <button id="toggle-ai-settings" class="btn btn-small btn-secondary">AI Settings &amp; Profile</button>
+        </div>
+      </div>
+
+      <div id="ai-settings-panel" class="settings-panel hidden">
+        <div class="settings-grid">
+          <div>
+            <label class="field-label" for="ai-provider">AI Provider</label>
+            <select id="ai-provider" class="input">
+              <option value="gemini">Google AI Studio (Gemini)</option>
+              <option value="groq">Groq (Llama 3.3 70B)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="ai-model">Model</label>
+            <input id="ai-model" class="input" type="text" value="gemini-2.5-flash" />
+          </div>
+          <div>
+            <label class="field-label" for="ai-key">API Key (stored only in your browser)</label>
+            <input id="ai-key" class="input" type="password" placeholder="Paste your free AI Studio or Groq key..." />
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="candidate-profile">Candidate Profile (used for fit scoring)</label>
+          <textarea id="candidate-profile" class="textarea textarea-sm"></textarea>
+        </div>
+      </div>
+
+      <textarea id="jd-input" class="textarea" placeholder="Paste a job description, link/notes, or an application update (e.g. 'Got an interview with Captura on Tuesday')..."></textarea>
+      <div class="row-actions wrap">
+        <button id="analyze-job-btn" class="btn">Analyze &amp; Add with AI</button>
+        <button id="add-blank-job-btn" class="btn btn-secondary">Add Blank Row</button>
+        <span id="ai-status" class="status-text"></span>
+      </div>
+    </section>
+
+    <section class="card card-wide">
+      <div class="card-header wrap">
+        <h2>Job Application Tracker (<span id="job-count">0</span>)</h2>
+        <div class="row-actions wrap">
+          <input id="job-search" class="input input-sm" type="search" placeholder="Search company, role, notes..." />
+          <select id="job-filter" class="input input-sm">
+            <option value="ALL">All Statuses</option>
+            <option value="To Review">To Review</option>
+            <option value="Applied">Applied</option>
+            <option value="Interview">Interview</option>
+            <option value="Offer">Offer</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Skipped">Skipped</option>
+          </select>
+          <button id="export-csv-btn" class="btn btn-small btn-secondary">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="job-table">
+          <thead>
+            <tr>
+              <th>Date Added</th>
+              <th>Company</th>
+              <th>Job Title</th>
+              <th>City / Location</th>
+              <th>Date Posted</th>
+              <th>Pay / Shift</th>
+              <th>Short Summary</th>
+              <th>Should Apply?</th>
+              <th>Fit (1-10)</th>
+              <th>Fit Analysis &amp; Gaps</th>
+              <th>Status</th>
+              <th>Job Link / Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="job-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
   <footer class="footer">
-    <span>Stored privately in your browser's <code>localStorage</code> — no backend or account required.</span>
+    <span>Stored privately in your browser's <code>localStorage</code> — your API key and job data never leave your device except to call your chosen AI API.</span>
   </footer>
 
   <script src="app.js"></script>
