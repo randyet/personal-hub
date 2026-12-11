@@ -5,6 +5,15 @@ on:
     # Runs daily at 15:00 UTC (7:00 AM PST / 8:00 AM PDT)
     - cron: "0 15 * * *"
   workflow_dispatch:
+    inputs:
+      window:
+        description: "Time window (7d shows Last 24h + Earlier This Week with zero overlap)"
+        required: true
+        default: "7d"
+        type: choice
+        options:
+          - "24h"
+          - "7d"
 
 permissions:
   issues: write
@@ -21,26 +30,28 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check Greenhouse boards for last 24h matches
+      - name: Check job boards
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          WINDOW_MODE: ${{ github.event.inputs.window || '24h' }}
           REPORT_PATH: job_report.md
         run: python scripts/watch_jobs.py
 
-      - name: Open GitHub Issue if new matches found
+      - name: Open GitHub Issue if matches found
         uses: actions/github-script@v7
         with:
           script: |
             const fs = require("fs");
             if (!fs.existsSync("job_report.md")) {
-              console.log("No matching jobs in the last 24h.");
+              console.log("No matching jobs found.");
               return;
             }
             const body = fs.readFileSync("job_report.md", "utf8");
             const today = new Date().toISOString().slice(0, 10);
+            const mode = "${{ github.event.inputs.window || '24h' }}";
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              title: `New SoCal Job Matches (${today})`,
+              title: `SoCal Job Matches (${today}, ${mode})`,
               body
             });
